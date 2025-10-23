@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchengenVisaItinerary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gray: {
+                            50: '#f9fafb',
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            400: '#9ca3af',
+                            500: '#6b7280',
+                            600: '#4b5563',
+                            700: '#374151',
+                            800: '#1f2937',
+                            900: '#111827',
+                        },
+                        blue: {
+                            50: '#eff6ff',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for components */
+        .container {
+            max-width: 72rem;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .container {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+        
+        .card {
+            border-radius: 1rem;
+            border: 1px solid #e5e7eb;
+            background-color: white;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.75rem;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.15s ease-in-out;
+            outline: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:focus {
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+        }
+        
+        .btn-primary {
+            background-color: #2563eb;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+        
+        .btn-outline {
+            background-color: white;
+            border: 1px solid #d1d5db;
+            color: #111827;
+        }
+        
+        .btn-outline:hover {
+            background-color: #f9fafb;
+        }
+        
+        .btn-ghost {
+            background-color: transparent;
+            color: #1d4ed8;
+        }
+        
+        .btn-ghost:hover {
+            background-color: #eff6ff;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .input {
+            width: 100%;
+            border-radius: 0.75rem;
+            border: 1px solid #d1d5db;
+            background-color: white;
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: #111827;
+        }
+        
+        .input:focus {
+            border-color: #2563eb;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+        
+        .input::placeholder {
+            color: #9ca3af;
+        }
+        
+        .select {
+            width: 100%;
+            border-radius: 0.75rem;
+            border: 1px solid #d1d5db;
+            background-color: white;
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: #111827;
+        }
+        
+        .select:focus {
+            border-color: #2563eb;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+        
+        .checkbox {
+            height: 1rem;
+            width: 1rem;
+            border-radius: 0.25rem;
+            border: 1px solid #d1d5db;
+            color: #2563eb;
+        }
+        
+        .checkbox:focus {
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+        
+        .radio {
+            height: 1rem;
+            width: 1rem;
+            border: 1px solid #d1d5db;
+            color: #2563eb;
+        }
+        
+        .radio:focus {
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+        
+        .label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #1f2937;
+        }
+        
+        .stepper-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-radius: 1rem;
+            border: 1px solid;
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+        
+        .stepper-item.active {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            color: #1e40af;
+        }
+        
+        .stepper-item.inactive {
+            border-color: #e5e7eb;
+            background-color: white;
+            color: #4b5563;
+        }
+        
+        .stepper-number {
+            height: 1.5rem;
+            width: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+        }
+        
+        .stepper-number.active {
+            background-color: #2563eb;
+            color: white;
+        }
+        
+        .stepper-number.inactive {
+            background-color: #e5e7eb;
+            color: #374151;
+        }
+        
+        .grid {
+            display: grid;
+        }
+        
+        .grid-cols-1 {
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+        
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        
+        .grid-cols-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        
+        .grid-cols-5 {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+        
+        .gap-2 {
+            gap: 0.5rem;
+        }
+        
+        .gap-3 {
+            gap: 0.75rem;
+        }
+        
+        .gap-4 {
+            gap: 1rem;
+        }
+        
+        .gap-6 {
+            gap: 1.5rem;
+        }
+        
+        .space-y-3 > * + * {
+            margin-top: 0.75rem;
+        }
+        
+        .space-y-4 > * + * {
+            margin-top: 1rem;
+        }
+        
+        .space-y-5 > * + * {
+            margin-top: 1.25rem;
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .items-start {
+            align-items: flex-start;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .justify-end {
+            justify-content: flex-end;
+        }
+        
+        .flex-1 {
+            flex: 1 1 0%;
+        }
+        
+        .mt-1 {
+            margin-top: 0.25rem;
+        }
+        
+        .mt-2 {
+            margin-top: 0.5rem;
+        }
+        
+        .mt-3 {
+            margin-top: 0.75rem;
+        }
+        
+        .mt-4 {
+            margin-top: 1rem;
+        }
+        
+        .mt-6 {
+            margin-top: 1.5rem;
+        }
+        
+        .mb-3 {
+            margin-bottom: 0.75rem;
+        }
+        
+        .p-3 {
+            padding: 0.75rem;
+        }
+        
+        .p-4 {
+            padding: 1rem;
+        }
+        
+        .p-5 {
+            padding: 1.25rem;
+        }
+        
+        .px-3 {
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+        }
+        
+        .px-4 {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        
+        .py-2 {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        
+        .py-6 {
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+        
+        .py-10 {
+            padding-top: 2.5rem;
+            padding-bottom: 2.5rem;
+        }
+        
+        .pt-6 {
+            padding-top: 1.5rem;
+        }
+        
+        .w-full {
+            width: 100%;
+        }
+        
+        .h-6 {
+            height: 1.5rem;
+        }
+        
+        .h-8 {
+            height: 2rem;
+        }
+        
+        .h-16 {
+            height: 4rem;
+        }
+        
+        .w-6 {
+            width: 1.5rem;
+        }
+        
+        .w-8 {
+            width: 2rem;
+        }
+        
+        .text-sm {
+            font-size: 0.875rem;
+        }
+        
+        .text-base {
+            font-size: 1rem;
+        }
+        
+        .text-lg {
+            font-size: 1.125rem;
+        }
+        
+        .text-xl {
+            font-size: 1.25rem;
+        }
+        
+        .text-2xl {
+            font-size: 1.5rem;
+        }
+        
+        .text-3xl {
+            font-size: 1.875rem;
+        }
+        
+        .text-xs {
+            font-size: 0.75rem;
+        }
+        
+        .font-medium {
+            font-weight: 500;
+        }
+        
+        .font-semibold {
+            font-weight: 600;
+        }
+        
+        .text-gray-500 {
+            color: #6b7280;
+        }
+        
+        .text-gray-600 {
+            color: #4b5563;
+        }
+        
+        .text-gray-700 {
+            color: #374151;
+        }
+        
+        .text-gray-800 {
+            color: #1f2937;
+        }
+        
+        .text-gray-900 {
+            color: #111827;
+        }
+        
+        .text-blue-600 {
+            color: #2563eb;
+        }
+        
+        .text-blue-700 {
+            color: #1d4ed8;
+        }
+        
+        .text-blue-800 {
+            color: #1e40af;
+        }
+        
+        .text-white {
+            color: white;
+        }
+        
+        .bg-white {
+            background-color: white;
+        }
+        
+        .bg-blue-50 {
+            background-color: #eff6ff;
+        }
+        
+        .bg-blue-600 {
+            background-color: #2563eb;
+        }
+        
+        .bg-gray-50 {
+            background-color: #f9fafb;
+        }
+        
+        .bg-gray-200 {
+            background-color: #e5e7eb;
+        }
+        
+        .rounded-xl {
+            border-radius: 0.75rem;
+        }
+        
+        .rounded-2xl {
+            border-radius: 1rem;
+        }
+        
+        .rounded-lg {
+            border-radius: 0.5rem;
+        }
+        
+        .border {
+            border: 1px solid #e5e7eb;
+        }
+        
+        .border-t {
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .border-b {
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .border-gray-200 {
+            border-color: #e5e7eb;
+        }
+        
+        .border-gray-300 {
+            border-color: #d1d5db;
+        }
+        
+        .border-blue-600 {
+            border-color: #2563eb;
+        }
+        
+        .shadow-sm {
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+        
+        .sticky {
+            position: sticky;
+        }
+        
+        .top-0 {
+            top: 0;
+        }
+        
+        .top-24 {
+            top: 6rem;
+        }
+        
+        .bottom-0 {
+            bottom: 0;
+        }
+        
+        .inset-x-0 {
+            left: 0;
+            right: 0;
+        }
+        
+        .z-40 {
+            z-index: 40;
+        }
+        
+        .backdrop-blur {
+            backdrop-filter: blur(8px);
+        }
+        
+        .truncate {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (min-width: 640px) {
+            .sm\:flex {
+                display: flex;
+            }
+            
+            .sm\:grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            
+            .sm\:grid-cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            
+            .sm\:col-span-2 {
+                grid-column: span 2 / span 2;
+            }
+            
+            .sm\:inline-flex {
+                display: inline-flex;
+            }
+            
+            .sm\:px-6 {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+            
+            .sm\:py-10 {
+                padding-top: 2.5rem;
+                padding-bottom: 2.5rem;
+            }
+            
+            .sm\:text-3xl {
+                font-size: 1.875rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .lg\:grid-cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            
+            .lg\:col-span-1 {
+                grid-column: span 1 / span 1;
+            }
+            
+            .lg\:col-span-2 {
+                grid-column: span 2 / span 2;
+            }
+            
+            .lg\:px-8 {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+            
+            .lg\:hidden {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 backdrop-blur bg-white/80 border-b">
+        <div class="container h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="h-8 w-8 rounded-xl bg-blue-600"></div>
+                <span class="font-semibold">SchengenVisaItinerary</span>
+            </div>
+            <nav class="hidden sm:flex items-center gap-6 text-sm">
+                <a class="text-gray-700 hover:text-gray-900 cursor-pointer">Home</a>
+                <a class="text-gray-700 hover:text-gray-900 cursor-pointer">Services</a>
+                <a class="text-gray-700 hover:text-gray-900 cursor-pointer">Pricing</a>
+                <a class="text-gray-700 hover:text-gray-900 cursor-pointer">Help</a>
+            </nav>
+            <div class="flex items-center gap-2">
+                <button class="btn btn-ghost hidden sm:inline-flex">Login</button>
+                <button class="btn btn-primary">Get Started</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container pt-6">
+            <h1 class="text-2xl sm:text-3xl font-semibold">Schengen Visa: Flight / Hotel / Insurance</h1>
+            <p class="text-gray-600 mt-1 text-sm">Answer a few questions to generate the exact documents you need for your visa application.</p>
+            <div class="mt-4">
+                <!-- Stepper -->
+                <ol class="grid grid-cols-5 gap-2" id="stepper">
+                    <!-- Stepper items will be populated by JavaScript -->
+                </ol>
+            </div>
+        </div>
+
+        <!-- Form Layout -->
+        <div class="container py-6 sm:py-10">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Form Content -->
+                <div class="lg:col-span-2 space-y-4" id="form-content">
+                    <!-- Form content will be populated by JavaScript -->
+                </div>
+                
+                <!-- Price Summary -->
+                <div class="lg:col-span-1" id="price-summary">
+                    <!-- Price summary will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile sticky total -->
+    <div class="lg:hidden fixed inset-x-0 bottom-0 border-t bg-white p-3 flex items-center justify-between" id="mobile-total">
+        <!-- Mobile total will be populated by JavaScript -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-top mt-16">
+        <div class="container py-10 text-sm text-gray-600 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="h-6 w-6 rounded-lg bg-blue-600"></div>
+                <span id="current-year">© 2023 SchengenVisaItinerary</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a class="hover:text-gray-900 cursor-pointer">Privacy</a>
+                <a class="hover:text-gray-900 cursor-pointer">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Constants
+        const SCHENGEN_COUNTRIES = "Austria,Belgium,Croatia,Czechia,Denmark,Estonia,Finland,France,Germany,Greece,Hungary,Iceland,Italy,Latvia,Liechtenstein,Lithuania,Luxembourg,Malta,Netherlands,Norway,Poland,Portugal,Slovakia,Slovenia,Spain,Sweden,Switzerland".split(",");
+        const STEPS = ["Interview", "Travelers", "Services", "Details", "Review"];
+        
+        // Application state
+        let currentStep = 0;
+        let model = {
+            interview: { date: "", country: "", city: "" },
+            travelerCount: 1,
+            travelers: [{ name: "", dob: "", passport: "", nationality: "", email: "" }],
+            services: { flight: true, hotel: false, insurance: false },
+            flight: { 
+                tripType: "Round trip", 
+                cabin: "Economy", 
+                from: "", 
+                to: "", 
+                depart: "", 
+                return: "", 
+                segments: [{ from: "", to: "", date: "" }] 
+            },
+            hotel: { checkin: "", checkout: "", location: "", name: "" },
+            insurance: [{ start: "", end: "", dest: "" }]
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year in footer
+            document.getElementById('current-year').textContent = `© ${new Date().getFullYear()} SchengenVisaItinerary`;
+            
+            // Initialize the UI
+            renderStepper();
+            renderForm();
+            renderPriceSummary();
+            renderMobileTotal();
+            
+            // Add event listeners for navigation
+            document.addEventListener('click', function(e) {
+                if (e.target.matches('[data-next]')) {
+                    e.preventDefault();
+                    if (currentStep < STEPS.length - 1) {
+                        currentStep++;
+                        updateUI();
+                    }
+                } else if (e.target.matches('[data-prev]')) {
+                    e.preventDefault();
+                    if (currentStep > 0) {
+                        currentStep--;
+                        updateUI();
+                    }
+                } else if (e.target.matches('[data-step]')) {
+                    e.preventDefault();
+                    const step = parseInt(e.target.getAttribute('data-step'));
+                    if (step >= 0 && step < STEPS.length) {
+                        currentStep = step;
+                        updateUI();
+                    }
+                }
+            });
+            
+            // Add event listeners for form inputs
+            document.addEventListener('input', function(e) {
+                const id = e.target.id;
+                const value = e.target.value;
+                
+                if (id === 'interviewDate') {
+                    model.interview.date = value;
+                } else if (id === 'interviewCountry') {
+                    model.interview.country = value;
+                } else if (id === 'interviewCity') {
+                    model.interview.city = value;
+                } else if (id === 'travelerCount') {
+                    const count = parseInt(value) || 1;
+                    model.travelerCount = count;
+                    
+                    // Update travelers array
+                    if (count > model.travelers.length) {
+                        for (let i = model.travelers.length; i < count; i++) {
+                            model.travelers.push({ name: "", dob: "", passport: "", nationality: "", email: "" });
+                        }
+                    } else if (count < model.travelers.length) {
+                        model.travelers.length = count;
+                    }
+                    
+                    // Update insurance array
+                    if (count > model.insurance.length) {
+                        for (let i = model.insurance.length; i < count; i++) {
+                            model.insurance.push({ start: "", end: "", dest: "" });
+                        }
+                    } else if (count < model.insurance.length) {
+                        model.insurance.length = count;
+                    }
+                    
+                    renderForm();
+                } else if (id.startsWith('name-')) {
+                    const idx = parseInt(id.split('-')[1]);
+                    model.travelers[idx].name = value;
+                } else if (id.startsWith('dob-')) {
+                    const idx = parseInt(id.split('-')[1]);
+                    model.travelers[idx].dob = value;
+                } else if (id.startsWith('passport-')) {
+                    const idx = parseInt(id.split('-')[1]);
+                    model.travelers[idx].passport = value;
+                } else if (id.startsWith('nationality-')) {
+                    const idx = parseInt(id.split('-')[1]);
+                    model.travelers[idx].nationality = value;
+                } else if (id.startsWith('email-')) {
+                    const idx = parseInt(id.split('-')[1]);
+                    model.travelers[idx].email = value;
+                } else if (id === 'flight-from') {
+                    model.flight.from = value;
+                } else if (id === 'flight-to') {
+                    model.flight.to = value;
+                } else if (id === 'flight-depart') {
+                    model.flight.depart = value;
+                } else if (id === 'flight-return') {
+                    model.flight.return = value;
+                } else if (id.startsWith('segment-from-')) {
+                    const idx = parseInt(id.split('-')[2]);
+                    model.flight.segments[idx].from = value;
+                } else if (id.startsWith('segment-to-')) {
+                    const idx = parseInt(id.split('-')[2]);
+                    model.flight.segments[idx].to = value;
+                } else if (id.startsWith('segment-date-')) {
+                    const idx = parseInt(id.split('-')[2]);
+                    model.flight.segments[idx].date = value;
+                } else if (id === 'hotel-checkin') {
+                    model.hotel.checkin = value;
+                } else if (id === 'hotel-checkout') {
+                    model.hotel.checkout = value;
+                } else if (id === 'hotel-location') {
+                    model.hotel.location = value;
+                } else if (id === 'hotel-name') {
+                    model.hotel.name = value;
+                } else if (id.startsWith('insurance-start-')) {
+                    const idx = parseInt(id.split('-')[2]);
+                    model.insurance[idx].start = value;
+                } else if (id.startsWith('insurance-end-')) {
+                    const idx = parseInt(id.split('-')[2]);
+                    model.insurance[idx].end = value;
+                } else if (id.startsWith('insurance-dest-')) {
+                    const idx = parseInt(id.split('-')[2]);
+                    model.insurance[idx].dest = value;
+                }
+                
+                renderPriceSummary();
+                renderMobileTotal();
+            });
+            
+            // Add event listeners for checkboxes and radio buttons
+            document.addEventListener('change', function(e) {
+                const id = e.target.id;
+                const checked = e.target.checked;
+                
+                if (id === 'service-flight') {
+                    model.services.flight = checked;
+                } else if (id === 'service-hotel') {
+                    model.services.hotel = checked;
+                } else if (id === 'service-insurance') {
+                    model.services.insurance = checked;
+                } else if (id === 'flight-trip-oneway') {
+                    model.flight.tripType = 'One way';
+                } else if (id === 'flight-trip-round') {
+                    model.flight.tripType = 'Round trip';
+                } else if (id === 'flight-trip-multi') {
+                    model.flight.tripType = 'Multi‑city';
+                } else if (id === 'flight-cabin-economy') {
+                    model.flight.cabin = 'Economy';
+                } else if (id === 'flight-cabin-business') {
+                    model.flight.cabin = 'Business';
+                }
+                
+                renderForm();
+                renderPriceSummary();
+                renderMobileTotal();
+            });
+            
+            // Add event listeners for service preset buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.matches('[data-preset]')) {
+                    const preset = e.target.getAttribute('data-preset');
+                    
+                    switch(preset) {
+                        case 'flight-only':
+                            model.services = { flight: true, hotel: false, insurance: false };
+                            break;
+                        case 'hotel-only':
+                            model.services = { flight: false, hotel: true, insurance: false };
+                            break;
+                        case 'insurance-only':
+                            model.services = { flight: false, hotel: false, insurance: true };
+                            break;
+                        case 'flight-hotel':
+                            model.services = { flight: true, hotel: true, insurance: false };
+                            break;
+                        case 'flight-insurance':
+                            model.services = { flight: true, hotel: false, insurance: true };
+                            break;
+                        case 'hotel-insurance':
+                            model.services = { flight: false, hotel: true, insurance: true };
+                            break;
+                        case 'all':
+                            model.services = { flight: true, hotel: true, insurance: true };
+                            break;
+                    }
+                    
+                    renderForm();
+                    renderPriceSummary();
+                    renderMobileTotal();
+                }
+            });
+            
+            // Add event listeners for flight segment management
+            document.addEventListener('click', function(e) {
+                if (e.target.matches('[data-add-segment]')) {
+                    model.flight.segments.push({ from: "", to: "", date: "" });
+                    renderForm();
+                } else if (e.target.matches('[data-remove-segment]')) {
+                    const idx = parseInt(e.target.getAttribute('data-remove-segment'));
+                    model.flight.segments.splice(idx, 1);
+                    renderForm();
+                }
+            });
+            
+            // Add event listener for form submission
+            document.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert("Submitted! This is a wireframe — connect your backend to proceed.");
+            });
+        });
+        
+        // UI rendering functions
+        function renderStepper() {
+            const stepperEl = document.getElementById('stepper');
+            stepperEl.innerHTML = '';
+            
+            STEPS.forEach((label, i) => {
+                const isActive = i <= currentStep;
+                const li = document.createElement('li');
+                li.className = `stepper-item ${isActive ? 'active' : 'inactive'}`;
+                li.innerHTML = `
+                    <span class="stepper-number ${isActive ? 'active' : 'inactive'}">${i + 1}</span>
+                    <span class="truncate">${label}</span>
+                `;
+                li.addEventListener('click', () => {
+                    currentStep = i;
+                    updateUI();
+                });
+                stepperEl.appendChild(li);
+            });
+        }
+        
+        function renderForm() {
+            const formContentEl = document.getElementById('form-content');
+            formContentEl.innerHTML = '';
+            
+            switch(currentStep) {
+                case 0:
+                    formContentEl.innerHTML = renderInterviewForm();
+                    break;
+                case 1:
+                    formContentEl.innerHTML = renderTravelersForm();
+                    break;
+                case 2:
+                    formContentEl.innerHTML = renderServicesForm();
+                    break;
+                case 3:
+                    formContentEl.innerHTML = renderDetailsForm();
+                    break;
+                case 4:
+                    formContentEl.innerHTML = renderReviewForm();
+                    break;
+            }
+        }
+        
+        function renderPriceSummary() {
+            const priceSummaryEl = document.getElementById('price-summary');
+            const pricing = computePricing();
+            
+            priceSummaryEl.innerHTML = `
+                <div class="card p-5 sticky top-24">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-semibold text-gray-900">Order Summary</h3>
+                        <span class="text-sm text-gray-500">Per application</span>
+                    </div>
+                    <dl class="mt-4 space-y-2 text-sm">
+                        ${pricing.items.flight ? `<div class="flex justify-between"><dt>Flight itinerary</dt><dd>$${pricing.items.flight}</dd></div>` : ''}
+                        ${pricing.items.hotel ? `<div class="flex justify-between"><dt>Hotel booking</dt><dd>$${pricing.items.hotel}</dd></div>` : ''}
+                        ${pricing.items.insurance ? `<div class="flex justify-between"><dt>Insurance</dt><dd>$${pricing.items.insurance}</dd></div>` : ''}
+                        ${!pricing.items.flight && !pricing.items.hotel && !pricing.items.insurance ? 
+                            `<div class="text-gray-500">Select a service to see pricing</div>` : ''}
+                    </dl>
+                    <div class="mt-4 border-t pt-4 flex items-center justify-between">
+                        <span class="font-semibold">Total</span>
+                        <span class="text-lg font-semibold">$${pricing.total}</span>
+                    </div>
+                    <button class="btn btn-primary w-full mt-4" data-next>Continue</button>
+                    <p class="mt-2 text-xs text-gray-500">You won't be charged until you confirm.</p>
+                </div>
+            `;
+        }
+        
+        function renderMobileTotal() {
+            const mobileTotalEl = document.getElementById('mobile-total');
+            const pricing = computePricing();
+            
+            mobileTotalEl.innerHTML = `
+                <div class="text-sm"><span class="font-semibold">Total</span> · <span class="ml-1">$${pricing.total}</span></div>
+                <button class="btn btn-primary" data-next>Next</button>
+            `;
+        }
+        
+        function updateUI() {
+            renderStepper();
+            renderForm();
+            renderPriceSummary();
+            renderMobileTotal();
+        }
+        
+        // Form rendering functions
+        function renderInterviewForm() {
+            return `
+                <div class="card p-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="interviewDate" class="label">Visa interview date</label>
+                            <input id="interviewDate" type="date" value="${model.interview.date}" class="input mt-1" required>
+                        </div>
+                        <div>
+                            <label for="interviewCountry" class="label">Interview country</label>
+                            <select id="interviewCountry" class="select mt-1" required>
+                                <option value="">Select country</option>
+                                ${SCHENGEN_COUNTRIES.map(c => `<option value="${c}" ${model.interview.country === c ? 'selected' : ''}>${c}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="interviewCity" class="label">Interview city (optional)</label>
+                            <input id="interviewCity" placeholder="e.g., New York, Mumbai, Dubai" value="${model.interview.city}" class="input mt-1">
+                        </div>
+                    </div>
+                    <div class="mt-6 flex items-center justify-end">
+                        <button class="btn btn-primary" data-next>Next: Travelers</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderTravelersForm() {
+            const canNext = model.travelerCount > 0 && model.travelers.every(t => t.name && t.dob && t.passport && t.nationality && t.email);
+            
+            return `
+                <div class="card p-5 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label for="travelerCount" class="label">How many people need a visa?</label>
+                            <input id="travelerCount" type="number" min="1" value="${model.travelerCount}" class="input mt-1">
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        ${model.travelers.map((t, idx) => `
+                            <div class="card p-4">
+                                <p class="text-sm font-medium text-gray-900 mb-3">Traveler ${idx + 1}</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="name-${idx}" class="label">Full name</label>
+                                        <input id="name-${idx}" placeholder="As on passport" value="${t.name}" class="input mt-1">
+                                    </div>
+                                    <div>
+                                        <label for="dob-${idx}" class="label">Date of birth</label>
+                                        <input id="dob-${idx}" type="date" value="${t.dob}" class="input mt-1">
+                                    </div>
+                                    <div>
+                                        <label for="passport-${idx}" class="label">Passport number</label>
+                                        <input id="passport-${idx}" value="${t.passport}" class="input mt-1">
+                                    </div>
+                                    <div>
+                                        <label for="nationality-${idx}" class="label">Nationality</label>
+                                        <input id="nationality-${idx}" placeholder="e.g., India, USA" value="${t.nationality}" class="input mt-1">
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label for="email-${idx}" class="label">Email</label>
+                                        <input id="email-${idx}" type="email" placeholder="name@email.com" value="${t.email}" class="input mt-1">
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <button class="btn btn-outline" data-prev>Back</button>
+                        <button class="btn btn-primary" data-next ${!canNext ? 'disabled' : ''}>Next: Services</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderServicesForm() {
+            const hasAny = model.services.flight || model.services.hotel || model.services.insurance;
+            
+            return `
+                <div class="card p-5 space-y-5">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                        <div class="lg:col-span-2 space-y-4">
+                            <p class="text-sm font-medium text-gray-900">What service do you need?</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                <button class="rounded-xl border px-3 py-2 text-sm ${model.services.flight ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-gray-300 hover:bg-gray-50'}" 
+                                        onclick="model.services.flight = !model.services.flight; renderForm(); renderPriceSummary(); renderMobileTotal();">
+                                    Flight
+                                </button>
+                                <button class="rounded-xl border px-3 py-2 text-sm ${model.services.hotel ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-gray-300 hover:bg-gray-50'}" 
+                                        onclick="model.services.hotel = !model.services.hotel; renderForm(); renderPriceSummary(); renderMobileTotal();">
+                                    Hotel
+                                </button>
+                                <button class="rounded-xl border px-3 py-2 text-sm ${model.services.insurance ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-gray-300 hover:bg-gray-50'}" 
+                                        onclick="model.services.insurance = !model.services.insurance; renderForm(); renderPriceSummary(); renderMobileTotal();">
+                                    Insurance
+                                </button>
+                            </div>
+                            
+                            <p class="text-xs text-gray-500">Or quick presets:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <button class="btn btn-outline" data-preset="flight-only">Flight only</button>
+                                <button class="btn btn-outline" data-preset="hotel-only">Hotel only</button>
+                                <button class="btn btn-outline" data-preset="insurance-only">Insurance only</button>
+                                <button class="btn btn-outline" data-preset="flight-hotel">Flight + Hotel</button>
+                                <button class="btn btn-outline" data-preset="flight-insurance">Flight + Insurance</button>
+                                <button class="btn btn-outline" data-preset="hotel-insurance">Hotel + Insurance</button>
+                                <button class="btn btn-primary" data-preset="all">Flight + Hotel + Insurance</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <button class="btn btn-outline" data-prev>Back</button>
+                        <button class="btn btn-primary" data-next ${!hasAny ? 'disabled' : ''}>Next: Details</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderDetailsForm() {
+            return `
+                <div class="space-y-5">
+                    ${model.services.flight ? renderFlightDetails() : ''}
+                    ${model.services.hotel ? renderHotelDetails() : ''}
+                    ${model.services.insurance ? renderInsuranceDetails() : ''}
+                    <div class="flex items-center justify-between">
+                        <button class="btn btn-outline" data-prev>Back</button>
+                        <button class="btn btn-primary" data-next>Next: Review</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderFlightDetails() {
+            const m = model.flight;
+            
+            return `
+                <div class="card p-5 space-y-4">
+                    <p class="text-sm font-medium text-gray-900">Flight details</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="label">Trip type</label>
+                            <div class="mt-2 grid grid-cols-3 gap-2">
+                                ${['One way','Round trip','Multi‑city'].map(t => `
+                                    <button class="rounded-xl border px-3 py-2 text-sm ${m.tripType === t ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-gray-300 hover:bg-gray-50'}" 
+                                            onclick="model.flight.tripType = '${t}'; renderForm();">
+                                        ${t}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div>
+                            <label class="label">Cabin</label>
+                            <div class="mt-2 grid grid-cols-2 gap-2">
+                                ${['Economy','Business'].map(t => `
+                                    <button class="rounded-xl border px-3 py-2 text-sm ${m.cabin === t ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-gray-300 hover:bg-gray-50'}" 
+                                            onclick="model.flight.cabin = '${t}'; renderForm();">
+                                        ${t}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    ${m.tripType !== 'Multi‑city' ? `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="label">From</label>
+                                <input id="flight-from" placeholder="City or airport" value="${m.from}" class="input mt-1">
+                            </div>
+                            <div>
+                                <label class="label">To</label>
+                                <input id="flight-to" placeholder="City or airport" value="${m.to}" class="input mt-1">
+                            </div>
+                            <div>
+                                <label class="label">Travel date</label>
+                                <input id="flight-depart" type="date" value="${m.depart}" class="input mt-1">
+                            </div>
+                            ${m.tripType === 'Round trip' ? `
+                                <div>
+                                    <label class="label">Return date</label>
+                                    <input id="flight-return" type="date" value="${m.return}" class="input mt-1">
+                                </div>
+                            ` : ''}
+                        </div>
+                    ` : ''}
+                    
+                    ${m.tripType === 'Multi‑city' ? `
+                        <div class="space-y-3">
+                            ${m.segments.map((s, i) => `
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                                    <div>
+                                        <label class="label">From</label>
+                                        <input id="segment-from-${i}" placeholder="City or airport" value="${s.from}" class="input mt-1">
+                                    </div>
+                                    <div>
+                                        <label class="label">To</label>
+                                        <input id="segment-to-${i}" placeholder="City or airport" value="${s.to}" class="input mt-1">
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <div class="flex-1">
+                                            <label class="label">Date</label>
+                                            <input id="segment-date-${i}" type="date" value="${s.date}" class="input mt-1">
+                                        </div>
+                                        <button class="btn btn-outline" data-remove-segment="${i}">Remove</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                            <button class="btn btn-outline" data-add-segment>Add segment</button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+        
+        function renderHotelDetails() {
+            const h = model.hotel;
+            
+            return `
+                <div class="card p-5 space-y-4">
+                    <p class="text-sm font-medium text-gray-900">Hotel details</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="label">Check‑in</label>
+                            <input id="hotel-checkin" type="date" value="${h.checkin}" class="input mt-1">
+                        </div>
+                        <div>
+                            <label class="label">Check‑out</label>
+                            <input id="hotel-checkout" type="date" value="${h.checkout}" class="input mt-1">
+                        </div>
+                        <div>
+                            <label class="label">Location / City</label>
+                            <input id="hotel-location" placeholder="e.g., Paris" value="${h.location}" class="input mt-1">
+                        </div>
+                        <div>
+                            <label class="label">Hotel name</label>
+                            <input id="hotel-name" placeholder="Optional" value="${h.name}" class="input mt-1">
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderInsuranceDetails() {
+            return `
+                <div class="card p-5 space-y-4">
+                    <p class="text-sm font-medium text-gray-900">Insurance details (per traveler)</p>
+                    <div class="grid grid-cols-1 gap-4">
+                        ${model.insurance.map((it, i) => `
+                            <div class="card p-4">
+                                <p class="text-sm font-medium text-gray-900 mb-3">${model.travelers[i]?.name || `Traveler ${i+1}`}</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="label">Coverage start</label>
+                                        <input id="insurance-start-${i}" type="date" value="${it.start}" class="input mt-1">
+                                    </div>
+                                    <div>
+                                        <label class="label">Coverage end</label>
+                                        <input id="insurance-end-${i}" type="date" value="${it.end}" class="input mt-1">
+                                    </div>
+                                    <div>
+                                        <label class="label">Destination (primary)</label>
+                                        <input id="insurance-dest-${i}" placeholder="e.g., France" value="${it.dest}" class="input mt-1">
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderReviewForm() {
+            const lines = [];
+            lines.push(["Interview", `${model.interview.country}${model.interview.city?`, ${model.interview.city}`:''} on ${model.interview.date || '—'}`]);
+            lines.push(["Travelers", `${model.travelerCount}`]);
+            lines.push(["Services", `${model.services.flight? 'Flight ' : ''}${model.services.hotel? 'Hotel ' : ''}${model.services.insurance? 'Insurance' : ''}`.trim() || '—']);
+            if (model.services.flight) {
+                if (model.flight.tripType === 'Multi‑city') {
+                    lines.push(["Flight", model.flight.segments.map((s)=>`${s.from}→${s.to} on ${s.date}`).join(' | ')]);
+                } else {
+                    lines.push(["Flight", `${model.flight.from}→${model.flight.to} on ${model.flight.depart}${model.flight.tripType==='Round trip' && model.flight.return?`, return ${model.flight.return}`:''} · ${model.flight.cabin}`]);
+                }
+            }
+            if (model.services.hotel) lines.push(["Hotel", `${model.hotel.location || '—'} ${model.hotel.name?`· ${model.hotel.name}`:''} · ${model.hotel.checkin || '—'} → ${model.hotel.checkout || '—'}`]);
+            if (model.services.insurance) lines.push(["Insurance", model.insurance.map((it,i)=>`${model.travelers[i]?.name||`Traveler ${i+1}`}: ${it.start||'—'}→${it.end||'—'} (${it.dest||'—'})`).join(' | ')]);
+            
+            return `
+                <form>
+                    <div class="card p-5">
+                        <div class="space-y-3 text-sm text-gray-800">
+                            ${lines.map(([k,v]) => `
+                                <div class="flex items-start gap-2">
+                                    <span class="min-w-24 text-gray-500">${k}</span>
+                                    <span class="flex-1">${v}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="mt-6 flex items-center justify-between">
+                            <button class="btn btn-outline" data-prev type="button">Back</button>
+                            <button class="btn btn-primary" type="submit">Confirm & Submit</button>
+                        </div>
+                    </div>
+                </form>
+            `;
+        }
+        
+        // Helper functions
+        function computePricing() {
+            const base = 19; // flight itinerary base
+            const hotel = model.services.hotel ? 19 : 0;
+            const ins = model.services.insurance ? 29 * model.travelerCount : 0;
+            const flight = model.services.flight ? base : 0;
+            return { items: { flight, hotel, insurance: ins }, total: flight + hotel + ins };
+        }
+    </script>
+</body>
+</html>
